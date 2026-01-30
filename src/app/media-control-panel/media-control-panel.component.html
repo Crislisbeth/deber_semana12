@@ -1,0 +1,66 @@
+<div class="player-container">
+    <div class="media-card">
+        <!-- Elemento de Audio NATIVO (Oculto) -->
+        <audio #audioPlayer (timeupdate)="onTimeUpdate()" (loadedmetadata)="onMetadataLoaded()"
+            (ended)="onEnded()"></audio>
+
+        <header class="card-header">
+            <div class="brand">
+                <span class="dot"></span>
+                <h2>Media Pulse</h2>
+            </div>
+            <div class="status-badge" [class.live]="isPlaying()">
+                {{ isPlaying() ? 'LIVE' : 'IDLE' }}
+            </div>
+        </header>
+
+        <!-- Mensaje de Error -->
+        @if (errorMessage()) {
+        <div class="error-banner">
+            <span class="err-icon">⚠️</span> {{ errorMessage() }}
+        </div>
+        }
+
+        <div class="track-info">
+            <p class="track-name">{{ fileName() }}</p>
+            <div class="visualizer" [class.animating]="isPlaying()">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="time-display">
+            <span class="current-time">{{ displayTime() }}</span>
+        </div>
+
+        <div class="controls-main">
+            <button class="btn-circular play-btn" (click)="togglePlay()" [title]="isPlaying() ? 'Pause' : 'Play'">
+                <span class="icon">{{ isPlaying() ? '⏸' : '▶' }}</span>
+            </button>
+        </div>
+
+        <div class="extra-controls">
+            <button class="btn-soft" (click)="addTime()" title="Add 5 seconds">+5s</button>
+
+            <div class="volume-control">
+                <button class="mute-btn" (click)="toggleMute()">
+                    {{ volumeIcon() }}
+                </button>
+                <div class="slider-wrapper">
+                    <input type="range" class="vol-slider" min="0" max="100" [value]="volume()"
+                        (input)="changeVolume($event)">
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <label for="audioInput" class="upload-btn">
+                <span class="icon">📂</span> Subir Música
+            </label>
+            <input type="file" id="audioInput" accept="audio/*" (change)="onFileSelected($event)" class="hidden">
+        </div>
+
+        <footer class="card-footer">
+            <p>Ingeniería: Reactividad quirúrgica con <code>Signals</code>.</p>
+        </footer>
+    </div>
+</div>
